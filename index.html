@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Consulta de Informações Bancárias - PRIMEIRA CHANCE</title>
+    <title>Consulta de Avaliações de Entrada e Saída</title>
 
     <!-- Bootstrap & Ícones -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -37,7 +37,6 @@
         padding: 60px 15px 40px;
         text-align: center;
         background: var(--section-bg);
-        margin: 0;
       }
       .section-wrapper h2 {
         font-size: 24px;
@@ -59,70 +58,50 @@
         border-radius: 9999px;
       }
       .search-container {
-        max-width: 500px;
+        max-width: 520px;
         margin: 32px auto;
         background: var(--background-color);
-        padding: 24px;
+        padding: 28px;
         border-radius: 16px;
+        text-align: left;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
       }
+      .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 20px;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: var(--primary-color);
+        margin-bottom: 6px;
+      }
+      .field.full { grid-column: 1 / -1; }
 
-      /* RADIO BUTTONS */
-      .radio-container {
-        display: flex;
-        justify-content: center;
-        gap: 32px;
-        margin-bottom: 20px;
-      }
-      .radio-option {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-        padding: 8px 12px;
-        border-radius: 8px;
-        transition: all 0.3s ease;
-      }
-      .radio-option:hover {
-        background: #f1f5f9;
-      }
-      .radio-option input[type="radio"] {
-        width: 18px;
-        height: 18px;
-        margin: 0;
-        cursor: pointer;
-        accent-color: var(--primary-color);
-      }
-      .radio-option label {
-        font-weight: 500;
-        color: var(--text-color);
-        cursor: pointer;
-        margin: 0;
-        font-size: 14px;
-      }
-
-      .input-container {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        justify-content: center;
-      }
-      #search_input {
-        width: 250px;
-        font-size: 14px;
-      }
       .form-control, .form-select {
         border: 2px solid var(--border-color);
         border-radius: 12px;
         padding: 10px 14px;
         font-weight: 500;
+        font-size: 14px;
         transition: all 0.3s ease;
-        background: #fff;
+        background-color: #fff;
+        width: 100%;
       }
       .form-control:focus, .form-select:focus {
         border-color: var(--primary-color);
         box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
         outline: none;
+      }
+      .actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
       }
       .btn-custom {
         background: var(--btn-color);
@@ -130,20 +109,36 @@
         font-weight: 600;
         border: none;
         border-radius: 12px;
-        padding: 10px 20px;
-        min-width: 110px;
+        padding: 10px 24px;
+        min-width: 120px;
         font-size: 14px;
         box-shadow: 0 2px 4px rgba(30, 58, 138, 0.2);
         transition: all 0.3s ease;
       }
       .btn-custom:hover {
         background: var(--primary-color);
+        color: #fff;
         transform: translateY(-1px);
         box-shadow: 0 3px 8px rgba(30, 58, 138, 0.3);
       }
+      .btn-clear {
+        background: #fff;
+        color: var(--primary-color);
+        border: 2px solid var(--border-color);
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 10px 24px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+      .btn-clear:hover { background: #f1f5f9; }
+
+      .input-container { display: flex; gap: 12px; align-items: center; justify-content: center; }
+      #f_inep { flex: 1; }
+      @media(max-width:768px) { .input-container { flex-direction: column; } .input-container .btn { width: 100%; } }
 
       /* LOADER */
-      .text-center#loader-container { margin:20px 0 40px }
+      #loader-container { margin: 20px 0 0; text-align: center; }
       #loader {
         width:3rem; height:3rem;
         border-width:.25em;
@@ -151,9 +146,7 @@
       }
 
       /* RESULTADOS EM TABELA */
-      #results-container {
-        padding:0 15px 40px;
-      }
+      #results-container { padding: 0 15px 40px; }
       .result-wrapper {
         max-width: 1200px;
         margin: 0 auto 32px;
@@ -171,19 +164,30 @@
         font-weight: 600;
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 20px;
       }
-      .user-info-header i {
-        margin-right: 12px;
-        font-size: 1.2rem;
+      .user-info-header i { margin-right: 10px; font-size: 1.2rem; }
+      .header-stats {
+        margin-left: auto;
+        font-size: .8rem;
+        font-weight: 400;
+        opacity: .95;
       }
+      .limit-warning {
+        background: #fffbeb;
+        color: #92400e;
+        border-bottom: 1px solid #fde68a;
+        padding: 10px 20px;
+        font-size: .8rem;
+      }
+      .table-scroll { overflow-x: auto; }
       .certificate-table {
         width: 100%;
         border-collapse: collapse;
         background: var(--background-color);
       }
-      .certificate-table thead {
-        background: #f8fafc;
-      }
+      .certificate-table thead { background: #f8fafc; }
       .certificate-table th {
         padding: 16px 12px;
         font-weight: 600;
@@ -193,34 +197,34 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
         border-bottom: 2px solid var(--border-color);
+        white-space: nowrap;
       }
       .certificate-table td {
-        padding: 16px 12px;
+        padding: 14px 12px;
         border-top: 1px solid #f1f5f9;
         font-size: 0.8rem;
         line-height: 1.5;
         text-align: center;
         vertical-align: middle;
       }
+      .certificate-table td.left { text-align: left; }
       .certificate-table tbody tr:hover {
         background: #f8fafc;
         transition: background 0.2s ease;
       }
 
-      /* LINK DE ORIENTAÇÃO */
-      .orientacao-link {
-        color: var(--secondary-color);
+      /* SELOS SIM / NÃO */
+      .badge-status {
+        display: inline-block;
+        min-width: 56px;
+        padding: 4px 12px;
+        border-radius: 9999px;
         font-weight: 600;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: color 0.2s ease;
+        font-size: .75rem;
       }
-      .orientacao-link:hover {
-        color: var(--primary-color);
-        text-decoration: underline;
-      }
+      .badge-sim { background: #dcfce7; color: #166534; }
+      .badge-nao { background: #fee2e2; color: #991b1b; }
+      .badge-outro { background: #e5e7eb; color: #374151; }
 
       /* RODAPÉ */
       .footer {
@@ -231,21 +235,13 @@
         font-size: 0.875rem;
         border-top: 1px solid #e5e7eb;
       }
-      .footer h5 {
-        font-size: 1rem;
-        margin-bottom: 20px;
-        color: #e2e8f0;
-      }
       .footer a {
         color: var(--accent-color);
         text-decoration: none;
         font-weight: 500;
         transition: color 0.3s ease;
       }
-      .footer a:hover {
-        color: #fbbf24;
-        text-decoration: underline;
-      }
+      .footer a:hover { color: #fbbf24; text-decoration: underline; }
 
       /* BANNER */
       .banner-container {
@@ -254,7 +250,6 @@
         background: var(--background-color);
         padding: 30px 0;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        margin-bottom: 0;
       }
       .banner-img {
         max-width: 100%;
@@ -266,83 +261,42 @@
 
       /* RESPONSIVO */
       @media(max-width:768px) {
-        .search-container {
-          margin: 24px 16px;
-          padding: 20px;
-        }
-        .radio-container {
-          flex-direction: row;
-          gap: 20px;
-          justify-content: center;
-          margin-bottom: 16px;
-        }
-        .input-container {
-          flex-direction: column;
-          width: 100%;
-          gap: 16px;
-        }
-        #search_input {
-          width: 100%;
-        }
+        .search-container { margin: 24px 16px; padding: 20px; }
+        .filters-grid { grid-template-columns: 1fr; }
         .banner-img { max-height: 150px }
         .section-wrapper h2 { font-size: 20px }
         .search-section { padding: 40px 15px 32px }
-        .result-wrapper {
-          margin: 0 16px 24px;
-          overflow-x: auto;
-        }
-        .certificate-table {
-          min-width: 800px;
-        }
+        .result-wrapper { margin: 0 0 24px; }
+        .header-stats { margin-left: 0; }
+        .certificate-table { min-width: 820px; }
         .certificate-table th,
-        .certificate-table td {
-          padding: 12px 8px;
-          font-size: 0.7rem;
-        }
+        .certificate-table td { padding: 12px 8px; font-size: 0.7rem; }
       }
     </style>
   </head>
 
   <body>
-    <!-- BANNER -->
+    <!-- BANNER (troque pelo banner da nova consulta, se desejar) -->
     <div class="banner-container">
-      <img src="https://i.postimg.cc/dVfZXQv7/Primeira-Chance-PRINCIPAL.png" alt="Banner ParaíbaTEC" class="banner-img">
+      <img src="https://i.postimg.cc/dVfZXQv7/Primeira-Chance-PRINCIPAL.png" alt="Banner" class="banner-img">
     </div>
 
     <!-- FORMULÁRIO -->
     <section class="search-section">
       <div class="section-wrapper">
-        <h2>ORIENTAÇÕES BANCÁRIAS - PRIMEIRA CHANCE</h2>
-        <p>Digite o seu CPF ou código INEP da escola para consultar</p>
+        <h2>AVALIAÇÕES DE ENTRADA E SAÍDA</h2>
+        <p>Digite o código INEP da escola para ver a lista de estudantes e a situação dos formulários</p>
         <div class="accent-bar"></div>
       </div>
-      <div class="search-container">
-        <!-- Radio Buttons -->
-        <div class="radio-container">
-          <div class="radio-option">
-            <input type="radio" id="radio_cpf" name="search_type" value="cpf" checked>
-            <label for="radio_cpf">CPF</label>
-          </div>
-          <div class="radio-option">
-            <input type="radio" id="radio_inep" name="search_type" value="inep">
-            <label for="radio_inep">INEP</label>
-          </div>
-        </div>
 
-        <!-- Input e Botão -->
+      <div class="search-container">
         <div class="input-container">
-          <input
-            type="text" id="search_input"
-            class="form-control"
-            placeholder="000.000.000-00"
-            oninput="formatInput()"
-          />
-          <button class="btn btn-custom" onclick="buscarCertificados()">
-            <i class="fas fa-search"></i> Buscar
-          </button>
+          <input type="text" id="f_inep" class="form-control" placeholder="Digite o INEP (8 dígitos)" inputmode="numeric" maxlength="8" />
+          <button class="btn btn-custom" id="btn_buscar" type="button"><i class="fas fa-search"></i> Buscar</button>
         </div>
       </div>
-      <div id="loader-container" class="text-center">
+
+      <div id="loader-container">
         <div id="loader" class="spinner-border d-none" role="status"></div>
       </div>
     </section>
@@ -352,7 +306,7 @@
 
     <!-- RODAPÉ -->
     <footer class="footer">
-      <div class="footer" style="font-size: 10px; text-align: center;">
+      <div style="font-size: 10px; text-align: center;">
         Governo do Estado da Paraíba<br />
         Secretaria de Estado da Educação - SEE<br />
         Gerência Executiva de Educação das Escolas Cidadãs Técnicas - GEECT<br />
@@ -370,238 +324,129 @@
     <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      // ⚠️ IMPORTANTE: SUBSTITUA ESTA URL PELA URL REAL DA SUA API DO GOOGLE APPS SCRIPT
-      const API_URL = 'https://script.google.com/macros/s/AKfycbwckBzCNLFcSQvXMsAsNfB_T7Jn3AQl0Gh0zjSGJDvULBQa7rH1izJoeAk63T0r9pgG/exec';
+      // ⚠️ COLE AQUI A URL DO WEB APP (Implantar > Nova implantação > App da Web)
+      const API_URL = 'https://script.google.com/a/macros/see.pb.gov.br/s/AKfycbyuZxOGfVrPGlW6qyDDSB02fnarZV88aJdlTii0qodVwMHyyN1y_zUXDvDjm-itRxkghg/exec';
 
-      // Função para obter o tipo selecionado
-      function getSelectedType() {
-        const radioButtons = document.querySelectorAll('input[name="search_type"]');
-        for (const radio of radioButtons) {
-          if (radio.checked) {
-            return radio.value;
-          }
-        }
-        return 'cpf'; // valor padrão
-      }
+      const $ = id => document.getElementById(id);
 
-      // Formatação dinâmica baseada no tipo
-      function formatInput() {
-        const input = document.getElementById("search_input");
-        const type = getSelectedType();
+      // Evita injeção de HTML nos dados vindos da API
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
 
-        let value = input.value.replace(/\D/g, "");
-
-        if (type === "cpf") {
-          value = value.slice(0, 11);
-          input.value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
-          input.placeholder = "000.000.000-00";
-        } else {
-          value = value.slice(0, 8);
-          input.value = value;
-          input.placeholder = "12345678";
-        }
-      }
-
-      // Event listeners para os radio buttons
-      document.querySelectorAll('input[name="search_type"]').forEach(radio => {
-        radio.addEventListener('change', function() {
-          const input = document.getElementById("search_input");
-          input.value = "";
-          formatInput();
-        });
-      });
+      const apiConfigurada = () => API_URL && !API_URL.startsWith('COLE_AQUI');
 
       // Alertas
       function showAlert(msg) {
-        Swal.fire({
-          icon: "warning",
-          title: "Atenção",
-          text: msg,
-          confirmButtonColor: '#1e3a8a'
-        });
+        Swal.fire({ icon: 'warning', title: 'Atenção', text: msg, confirmButtonColor: '#1e3a8a' });
       }
-
       function showError(msg) {
-        Swal.fire({
-          icon: "error",
-          title: "Erro",
-          text: msg,
-          timer: 4000,
-          confirmButtonColor: '#1e3a8a'
-        });
+        Swal.fire({ icon: 'error', title: 'Erro', text: msg, timer: 4000, confirmButtonColor: '#1e3a8a' });
       }
 
-      function showSuccess(msg) {
-        Swal.fire({
-          icon: "success",
-          title: "Sucesso",
-          text: msg,
-          timer: 3000,
-          confirmButtonColor: '#1e3a8a'
-        });
+      // INEP: somente números
+      $('f_inep').addEventListener('input', e => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 8);
+      });
+
+      // Selo SIM / NÃO
+      function badge(valor) {
+        const v = String(valor || '').trim();
+        const n = v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+        const cls = n === 'SIM' ? 'badge-sim' : n === 'NAO' ? 'badge-nao' : 'badge-outro';
+        return `<span class="badge-status ${cls}">${esc(v || '-')}</span>`;
       }
 
-      // Formatar situação com cores
-      function formatSituacao(situacao) {
-        const situacaoLower = situacao.toLowerCase();
-
-        if (situacaoLower.includes('ok') || situacaoLower.includes('aprovado') || situacaoLower.includes('concluído')) {
-          return `<span class="situacao-ok">${situacao}</span>`;
-        } else if (situacaoLower.includes('pendente') || situacaoLower.includes('aguardando')) {
-          return `<span class="situacao-pendente">${situacao}</span>`;
-        } else {
-          return `<span class="situacao-outras">${situacao}</span>`;
-        }
-      }
-
-      // Formatar orientação: se for link http/https, exibe como clicável
-      function formatOrientacao(orientacao) {
-        if (!orientacao) return '-';
-
-        const valor = orientacao.toString().trim();
-
-        if (/^https?:\/\//i.test(valor)) {
-          return `<a href="${valor}" target="_blank" rel="noopener noreferrer" class="orientacao-link"><i class="fas fa-arrow-up-right-from-square"></i> CLIQUE AQUI PARA ACESSAR O PASSO A PASSO E ATIVAR A SUA CONTA</a>`;
-        }
-
-        return valor;
-      }
-
-      // Criar tabela de resultados
-      function createResultTable(dados) {
-        if (!dados || dados.length === 0) return null;
-
-        // Pegar informações do primeiro registro para o cabeçalho baseado na busca
-        const firstRecord = dados[0];
-        const searchType = getSelectedType();
-
-        const headerInfo = searchType === 'cpf' ?
-          `<i class="fas fa-user"></i>${firstRecord.nome || 'Nome não informado'}` :
-          `<i class="fas fa-school"></i>${firstRecord.escola || 'Escola não informada'}`;
+      // Monta a tabela de resultados
+      function createResultTable(dados, resumo, truncated, limit) {
+        const aviso = truncated
+          ? `<div class="limit-warning"><i class="fas fa-triangle-exclamation"></i> Exibindo os primeiros ${limit} de ${resumo.total} registros. </div>`
+          : '';
 
         let html = `
           <div class="result-wrapper">
-            <div class="user-info-header">${headerInfo}</div>
-            <table class="certificate-table">
-              <thead>
-                <tr>
-                  <th>INEP</th>
-                  <th>Escola</th>
-                  <th>CPF</th>
-                  <th>Nome</th>
-                  <th>Agência</th>
-                  <th>Endereço ou Orientações</th>
-                </tr>
-              </thead>
-              <tbody>
+            <div class="user-info-header">
+              <span><i class="fas fa-school"></i>${esc(dados[0].escola)} · ${esc(dados[0].gre)} · INEP ${esc(dados[0].inep)}<br><small style="font-weight:400">${resumo.total} estudante(s)</small></span>
+              <span class="header-stats">
+                Entrada: ${resumo.entradaSim} SIM · ${resumo.total - resumo.entradaSim} NÃO &nbsp;|&nbsp;
+                Saída: ${resumo.saidaSim} SIM · ${resumo.total - resumo.saidaSim} NÃO
+              </span>
+            </div>
+            ${aviso}
+            <div class="table-scroll">
+              <table class="certificate-table">
+                <thead>
+                  <tr>
+                    <th>INEP</th>
+                    <th>GRE</th>
+                    <th>Nome da escola</th>
+                    <th>Nome do estudante</th>
+                    <th>Formulário de Entrada</th>
+                    <th>Formulário de Saída</th>
+                  </tr>
+                </thead>
+                <tbody>
         `;
 
         dados.forEach(item => {
           html += `
             <tr>
-              <td>${item.inep || '-'}</td>
-              <td>${item.escola || '-'}</td>
-              <td>${item.cpf || '-'}</td>
-              <td>${item.nome || '-'}</td>
-              <td>${item.agencia || '-'}</td>
-              <td>${formatOrientacao(item.orientacao)}</td>
+              <td>${esc(item.inep) || '-'}</td>
+              <td>${esc(item.gre) || '-'}</td>
+              <td class="left">${esc(item.escola) || '-'}</td>
+              <td class="left">${esc(item.estudante) || '-'}</td>
+              <td>${badge(item.entrada)}</td>
+              <td>${badge(item.saida)}</td>
             </tr>
           `;
         });
 
         html += `
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </div>
           </div>
         `;
-
         return html;
       }
 
-      // Função principal de busca
-      async function buscarCertificados() {
-        const searchInput = document.getElementById("search_input").value;
-        const searchType = getSelectedType();
-        const loader = document.getElementById("loader");
-        const resultsContainer = document.getElementById("results-container");
-
-        // Validações
-        if (!searchInput.trim()) {
-          showAlert(`Digite ${searchType === 'cpf' ? 'um CPF' : 'um INEP'} para realizar a busca.`);
+      // Busca principal
+      async function buscar() {
+        if (!apiConfigurada()) {
+          showError('A URL da API ainda não foi configurada no código (API_URL).');
           return;
         }
 
-        const cleanValue = searchInput.replace(/\D/g, "");
+        const inep = $('f_inep').value.replace(/\D/g, '');
+        if (!inep) { showAlert('Digite o código INEP da escola.'); return; }
+        if (inep.length !== 8) { showAlert('O INEP deve ter 8 dígitos.'); return; }
 
-        if (searchType === 'cpf' && cleanValue.length !== 11) {
-          showAlert("CPF deve ter 11 dígitos.");
-          return;
-        }
-
-        if (searchType === 'inep' && cleanValue.length !== 8) {
-          showAlert("INEP deve ter 8 dígitos.");
-          return;
-        }
-
-        // Mostrar loader
-        loader.classList.remove("d-none");
-        resultsContainer.innerHTML = "";
+        const loader = $('loader');
+        const resultsContainer = $('results-container');
+        loader.classList.remove('d-none');
+        resultsContainer.innerHTML = '';
 
         try {
-          // Construir URL da API baseada no tipo selecionado
-          const apiUrl = `${API_URL}?${searchType}=${cleanValue}`;
-
-
-
-          // Fazer requisição para a API
-          const response = await fetch(apiUrl);
-
-          if (!response.ok) {
-            throw new Error(`Erro HTTP: ${response.status}`);
-          }
-
+          const response = await fetch(`${API_URL}?inep=${inep}`);
+          if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
           const result = await response.json();
 
-          // Esconder loader
-          loader.classList.add("d-none");
+          loader.classList.add('d-none');
 
-          if (!result.success) {
-            showError(result.error || "Erro ao buscar dados.");
-            return;
-          }
+          if (!result.success) { showError(result.error || 'Erro ao buscar dados.'); return; }
+          if (result.data.length === 0) { showError('INEP não encontrado na base de dados.'); return; }
 
-          if (result.data.length === 0) {
-            showError(`${searchType === 'cpf' ? 'CPF' : 'INEP'} não encontrado na base de dados.`);
-            return;
-          }
-
-          // Criar tabela de resultados
-          const resultTable = createResultTable(result.data);
-
-          if (resultTable === null) {
-            showError("Erro ao processar os dados retornados.");
-          } else {
-            resultsContainer.innerHTML = resultTable;
-            showSuccess(`${result.data.length} registro(s) encontrado(s)!`);
-          }
-
+          resultsContainer.innerHTML = createResultTable(result.data, result.resumo, false, 0);
+          resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (error) {
           console.error('Erro na requisição:', error);
-          loader.classList.add("d-none");
-          showError("Erro de conexão. Tente novamente mais tarde.");
+          loader.classList.add('d-none');
+          showError('Erro de conexão. Tente novamente mais tarde.');
         }
       }
 
-      // Enter = buscar
-      document.getElementById("search_input")
-        .addEventListener("keypress", e => {
-          if (e.key === "Enter") buscarCertificados();
-        });
-
-      // Verificar se API está configurada
-      document.addEventListener('DOMContentLoaded', function() {
-
-      });
+      $('btn_buscar').addEventListener('click', buscar);
+      $('f_inep').addEventListener('keypress', e => { if (e.key === 'Enter') buscar(); });
     </script>
   </body>
 </html>
